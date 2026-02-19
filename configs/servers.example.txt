@@ -2,6 +2,6 @@
 # One server per line
 # Lines starting with # are comments
 
-rdo-ci-fx2-03-s8.v102.rdoci.lab.eng.rdu2.redhat.com
-# server2.example.com
-# server3.example.com
+server1.example.com
+server2.example.com
+server3.example.com

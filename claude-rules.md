@@ -1,0 +1,94 @@
+# Claude Rules for Performance Engineering and Optimization
+
+## Performance Optimization Workflow
+
+When performing server performance optimization or benchmarking:
+
+1. **Always Create Backups First**
+   - Create timestamped backups of all system parameters before making changes
+   - Format: `backup_YYYYMMDD_HHMMSS.txt`
+   - Store backups in user's home directory on the target server
+   - Create executable restore scripts that can revert ALL changes
+
+2. **Explicit Change Documentation**
+   - Clearly state WHAT is being changed (parameter name)
+   - Show BEFORE value
+   - Show AFTER value
+   - Explain WHY the change improves performance
+   - Use this format:
+     ```
+     Parameter: vm.dirty_ratio
+     Before: 20
+     After: 10
+     Reason: Forces more frequent flushes, improving I/O responsiveness
+     ```
+
+3. **Standard Benchmarking Tools**
+   - CPU: sysbench (cpu test with prime calculation)
+   - Disk I/O: fio (with direct I/O, various block sizes)
+   - Memory: free, vmstat
+   - Always run benchmarks for at least 10 seconds for stability
+   - Use multiple test scenarios (sequential, random, concurrent)
+
+4. **Benchmark-Optimize-Measure Cycle**
+   - Step 1: Run baseline benchmarks
+   - Step 2: Analyze bottlenecks
+   - Step 3: Propose optimizations
+   - Step 4: Apply optimizations
+   - Step 5: Wait 10-15 seconds for system stabilization
+   - Step 6: Re-run benchmarks
+   - Step 7: Compare results (show % improvement)
+   - Step 8: Save results to JSON
+
+5. **Bottleneck Detection Thresholds**
+   - CPU Performance: events/sec < 800
+   - Disk Read: < 200 MB/s
+   - Disk Write: < 200 MB/s
+   - Disk IOPS: < 500
+   - Memory Usage: > 80%
+   - CPU I/O Wait: > 10%
+   - Load Average: > (CPU count * 0.7)
+
+6. **Optimization Categories**
+   - **Disk I/O**: vm.dirty_ratio, vm.dirty_background_ratio, vm.vfs_cache_pressure, I/O scheduler, readahead, queue depth
+   - **Memory**: vm.swappiness, transparent huge pages, vm.min_free_kbytes
+   - **CPU**: CPU governor, scheduler parameters
+   - **Network**: (when applicable) TCP buffers, congestion control
+
+7. **Results Tracking**
+   - Save all benchmark results in JSON format
+   - Include: timestamp, server, baseline metrics, applied optimizations, final metrics, improvement percentage
+   - Store in `~/perf-optimization/results/` directory
+
+8. **Safety Guidelines**
+   - Never apply optimizations without user consent
+   - Always provide a way to rollback changes
+   - Test one category of optimizations at a time when debugging
+   - Warn about aggressive optimizations (performance governor, THP always, etc.)
+
+9. **Reporting Format**
+   - Use tables for before/after comparisons
+   - Show percentage improvements
+   - Highlight significant changes with emojis (✅, 🚀, ⚠️)
+   - Include system information (CPU count, memory, kernel version)
+
+10. **Multi-Server Operations**
+    - When optimizing multiple servers, process them in parallel when possible
+    - Generate comparative reports across all servers
+    - Identify best-performing configurations
+    - Track optimization history over time
+
+## Environment Context
+
+- Target systems: Linux servers (Fedora/RHEL/CentOS/Ubuntu)
+- Use case: Performance engineering, benchmarking, AIOPS
+- SSH access: Ensure passwordless SSH or provide credentials
+- Results should be reproducible and traceable
+
+## Communication Style for Performance Work
+
+- Be precise with numbers and metrics
+- Always show units (MB/s, IOPS, events/sec, %)
+- Explain technical decisions clearly
+- Provide rollback instructions
+- Create comprehensive documentation

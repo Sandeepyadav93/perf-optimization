@@ -549,8 +549,8 @@ class PerformanceAgent:
 
 if __name__ == "__main__":
     # Configuration
-    SERVER = "rdo-ci-fx2-03-s8.v102.rdoci.lab.eng.rdu2.redhat.com"
-    USER = "sandyada"
+    SERVER = "your-server.example.com"  # Change to your server
+    USER = "your-username"  # Change to your SSH username
     MAX_ITERATIONS = 3
     DRY_RUN = True  # Set to False to actually apply changes
 

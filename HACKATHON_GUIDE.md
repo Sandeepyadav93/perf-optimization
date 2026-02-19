@@ -22,7 +22,7 @@ Perfect for your **AIOPS hackathon** demonstrating autonomous system optimizatio
 ```bash
 cd agents
 python3 perf_agent_multi.py \
-    --server rdo-ci-fx2-03-s8.v102.rdoci.lab.eng.rdu2.redhat.com \
+    --server your-server.example.com \
     --mode aggressive
 ```
 

@@ -2,6 +2,14 @@
 
 Autonomous performance engineering and optimization system for Linux servers.
 
+## 🚀 Quick Navigation
+
+- **New Users**: Start with [GETTING_STARTED.md](GETTING_STARTED.md) for complete setup
+- **Quick Reference**: See [docs/quick_start.md](docs/quick_start.md)
+- **Optimization Guide**: Read [docs/optimization_guide.md](docs/optimization_guide.md)
+- **Hackathon Demo**: Check [HACKATHON_GUIDE.md](HACKATHON_GUIDE.md)
+- **Claude Rules Setup**: See [CLAUDE_RULES_SETUP.md](CLAUDE_RULES_SETUP.md)
+
 ## Overview
 
 This framework provides tools and automation for:
