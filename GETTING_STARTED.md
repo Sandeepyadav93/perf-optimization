@@ -1,30 +1,60 @@
-# Performance Optimization Framework - Setup Complete! ✅
+# Getting Started - Performance Optimization Framework
 
-## Summary
+## 🎯 What This Framework Does
 
-I've successfully created **all three deliverables** for your AIOPS hackathon:
+This is an **autonomous performance optimization system** that works through **Claude as your interface**.
 
-1. ✅ **Claude Rules** for performance optimization workflow
-2. ✅ **Git Repository** with complete framework
-3. ✅ **Enhanced Multi-Server Agent** with result tracking
+Instead of learning commands and managing scripts, you simply **tell Claude what you want** in natural language, and Claude handles all the optimization work.
+
+## ⚡ Quick Start (3 Steps)
+
+### Step 1: Install Claude Rules (Required)
+
+```bash
+mkdir -p ~/.claude
+cp claude-rules.md ~/.claude/rules
+```
+
+This teaches Claude how to automatically handle performance optimization.
+
+### Step 2: Install Tools on Target Servers
+
+```bash
+# On each server you want to optimize
+sudo dnf install -y sysbench fio  # Fedora/RHEL/CentOS
+sudo apt install -y sysbench fio  # Ubuntu/Debian
+```
+
+### Step 3: Start Optimizing!
+
+Just tell Claude what you want:
+
+**Examples:**
+- "Optimize myserver.example.com"
+- "Benchmark these servers: web1, web2, web3"
+- "Aggressively optimize db-server.example.com"
+- "Test optimization on staging.example.com without making changes"
+
+That's it! Claude does everything else automatically.
 
 ---
 
-## 1. Claude Rules (.claude/rules)
+## 📚 What You Get
 
-**Location**: `/home/your-username/.claude/rules`
+### 1. Claude Rules (Automatic Workflow)
+
+**Location**: `~/.claude/rules`
 
 **What it does**:
-- Defines standard performance optimization workflow
-- Sets benchmarking tools and procedures (sysbench, fio)
-- Specifies backup/restore requirements
-- Establishes bottleneck detection thresholds
-- Documents optimization categories and safety guidelines
+- Makes Claude automatically handle optimization requests
+- Ensures consistent methodology (backups, benchmarking, tracking)
+- Maintains safety standards
+- No need to remember commands or syntax
 
-**How it helps**:
-- Claude will automatically follow these guidelines when doing performance work
-- Ensures consistent methodology across all optimization sessions
-- Maintains safety standards (backups, explicit changes, etc.)
+**Example behavior**:
+- You say: "Optimize server X"
+- Claude automatically runs benchmarks, applies optimizations, tracks results
+- You don't need to know any commands!
 
 ---
 

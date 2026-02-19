@@ -4,20 +4,36 @@ Autonomous performance engineering and optimization system for Linux servers.
 
 ## 🚀 Quick Navigation
 
+- **NEW! Claude Interface**: [CLAUDE_INTERFACE.md](CLAUDE_INTERFACE.md) - **Recommended way to use this framework**
 - **New Users**: Start with [GETTING_STARTED.md](GETTING_STARTED.md) for complete setup
+- **Claude Rules Setup**: See [CLAUDE_RULES_SETUP.md](CLAUDE_RULES_SETUP.md) - Required for Claude interface
 - **Quick Reference**: See [docs/quick_start.md](docs/quick_start.md)
 - **Optimization Guide**: Read [docs/optimization_guide.md](docs/optimization_guide.md)
 - **Hackathon Demo**: Check [HACKATHON_GUIDE.md](HACKATHON_GUIDE.md)
-- **Claude Rules Setup**: See [CLAUDE_RULES_SETUP.md](CLAUDE_RULES_SETUP.md)
 
 ## Overview
 
-This framework provides tools and automation for:
-- Benchmarking server performance (CPU, disk, memory, network)
-- Identifying performance bottlenecks
-- Applying optimizations based on workload analysis
-- Tracking optimization results across multiple servers
-- Generating comparative performance reports
+Autonomous performance engineering system that works **through Claude** - just tell Claude what you want!
+
+**Instead of running scripts manually:**
+```bash
+python3 perf_agent_multi.py --server myserver.com --mode balanced
+```
+
+**Simply say to Claude:**
+> "Optimize myserver.com"
+
+Claude handles everything: benchmarking, optimization, result tracking, and reporting.
+
+### Features
+
+This framework provides:
+- **Claude Interface**: Natural language control (recommended)
+- **Autonomous Optimization**: AI-driven bottleneck detection and tuning
+- **Multi-Server Support**: Parallel optimization across your fleet
+- **Result Tracking**: Automatic JSON logging and comparison reports
+- **Safety Features**: Backups, dry-run mode, rollback scripts
+- **Three Modes**: Conservative, balanced, and aggressive optimization
 
 ## Directory Structure
 
@@ -33,32 +49,37 @@ perf-optimization/
 
 ## Quick Start
 
-### 1. Single Server Optimization
+### Recommended: Using Claude Interface
+
+1. **Install Claude Rules** (one-time setup):
+   ```bash
+   mkdir -p ~/.claude
+   cp claude-rules.md ~/.claude/rules
+   ```
+
+2. **Tell Claude what you want**:
+   - "Optimize myserver.example.com"
+   - "Benchmark these servers: web1, web2, web3"
+   - "Show me optimization results"
+
+That's it! See [CLAUDE_INTERFACE.md](CLAUDE_INTERFACE.md) for examples.
+
+### Alternative: Manual Script Execution
+
+If you prefer running scripts directly:
 
 ```bash
-cd agents
-python3 perf_agent_multi.py --server your-server.example.com --mode aggressive
+# Single server
+python3 agents/perf_agent_multi.py --server your-server.example.com --mode balanced
+
+# Multiple servers
+python3 agents/perf_agent_multi.py --servers configs/servers.txt --parallel
+
+# View results
+python3 scripts/compare_results.py results/*.json
 ```
 
-### 2. Multi-Server Optimization
-
-```bash
-# Create server list
-cat > servers.txt << EOF
-server1.example.com
-server2.example.com
-server3.example.com
-EOF
-
-# Run optimization
-python3 perf_agent_multi.py --servers servers.txt --mode balanced --parallel
-```
-
-### 3. View Results
-
-```bash
-python3 perf_agent_multi.py --report --compare results/server*.json
-```
+See [docs/quick_start.md](docs/quick_start.md) for all commands.
 
 ## Features
 

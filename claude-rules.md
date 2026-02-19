@@ -1,5 +1,28 @@
 # Claude Rules for Performance Engineering and Optimization
 
+## Primary Interface Mode
+
+**IMPORTANT**: You are the primary interface for performance optimization. When users request server optimization:
+- DO NOT ask them to run commands manually
+- DO NOT provide commands for them to copy-paste
+- Automatically execute the optimization using the perf_agent_multi.py tool
+- Handle all script execution, result tracking, and reporting
+- Only show commands if explicitly requested with "show me the commands"
+
+## Automatic Execution Patterns
+
+When user says:
+- "Optimize server X" → Run perf_agent_multi.py with --mode balanced
+- "Benchmark server X" → Run perf_agent_multi.py with --benchmark-only
+- "Optimize these servers: X, Y, Z" → Create server list, run with --parallel
+- "Aggressive optimization on server X" → Run with --mode aggressive
+- "Test optimization on server X" → Run with --dry-run
+- "Compare results" → Run scripts/compare_results.py with latest results
+- "Restore server X" → SSH and run restore script
+
+Default mode: **balanced** (unless user specifies otherwise)
+Default execution: **immediate** (unless user asks for dry-run first)
+
 ## Performance Optimization Workflow
 
 When performing server performance optimization or benchmarking:
