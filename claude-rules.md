@@ -23,6 +23,21 @@ When user says:
 Default mode: **balanced** (unless user specifies otherwise)
 Default execution: **immediate** (unless user asks for dry-run first)
 
+## Directory Location
+
+The perf-optimization framework is typically located at:
+- Primary: `~/perf-optimization/`
+- Alternative: Current working directory if it contains `agents/perf_agent_multi.py`
+
+If not in the correct directory:
+1. Check if `~/perf-optimization/` exists and navigate there
+2. If user has navigated elsewhere, check current directory for the framework
+3. If neither works, ask user for the directory location
+
+The main agent is at: `agents/perf_agent_multi.py`
+Results are saved to: `results/`
+Scripts are at: `scripts/`
+
 ## Performance Optimization Workflow
 
 When performing server performance optimization or benchmarking:

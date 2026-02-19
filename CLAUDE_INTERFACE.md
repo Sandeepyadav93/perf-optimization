@@ -8,7 +8,7 @@ Instead of remembering commands and managing scripts, simply **tell Claude what 
 
 ## Prerequisites
 
-1. **Install Claude Rules** (required for automatic behavior):
+1. **Install Claude Rules** (required for automatic behavior - one-time setup):
    ```bash
    mkdir -p ~/.claude
    cp claude-rules.md ~/.claude/rules
@@ -22,6 +22,15 @@ Instead of remembering commands and managing scripts, simply **tell Claude what 
    ```
 
 3. **Ensure SSH access** to target servers (passwordless recommended)
+
+4. **Optional: Setup alias** for quick access:
+   ```bash
+   bash scripts/setup_alias.sh
+   # Then in any new terminal: just type "perf"
+   ```
+
+**Note:** Once Claude rules are installed, they work in ALL future Claude sessions!
+See [NEW_SESSION_GUIDE.md](NEW_SESSION_GUIDE.md) for details on new terminal sessions.
 
 ## How to Interact with Claude
 

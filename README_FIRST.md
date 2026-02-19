@@ -23,7 +23,7 @@ An **autonomous performance optimization system** where you control everything t
 
 ## Quick Setup (2 Minutes)
 
-### 1. Install Claude Rules
+### 1. Install Claude Rules (One-Time Setup)
 
 ```bash
 mkdir -p ~/.claude
@@ -42,7 +42,7 @@ sudo apt install -y sysbench fio  # Ubuntu/Debian
 
 ### 3. Start Using It!
 
-Just tell Claude what you want:
+**From any terminal (new or existing):**
 
 ```
 "Optimize web-server.example.com"
@@ -50,6 +50,10 @@ Just tell Claude what you want:
 "Test optimization on staging.example.com"
 "Compare results from all servers"
 ```
+
+**Note:** Claude rules persist across sessions - install once, use forever!
+
+See [NEW_SESSION_GUIDE.md](NEW_SESSION_GUIDE.md) for details on using this in new terminals.
 
 ---
 
